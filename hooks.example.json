@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-with-flags.js\" \"stop:context-burn-guard\" \"scripts/hooks/context-burn-guard.js\" \"minimal,standard,strict\""
+          }
+        ],
+        "description": "Detect empty-response loops, context saturation, and budget overruns to prevent token burn"
+      }
+    ]
+  }
+}
